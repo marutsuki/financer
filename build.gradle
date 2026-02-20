@@ -20,7 +20,12 @@ dependencies {
     implementation 'io.quarkus:quarkus-hibernate-orm'
 
     // Utility libraries
+
+    // Honestly I don't like lombok but the @Slf4j annotation is too good to pass over
+    implementation("org.projectlombok:lombok:1.18.42")
+    implementation("org.slf4j:slf4j-api:2.0.17")
     implementation("tools.jackson.dataformat:jackson-dataformat-csv:3.0.3")
+    implementation("com.github.ben-manes.caffeine:caffeine:3.2.3")
 
     testImplementation 'io.quarkus:quarkus-junit'
     testImplementation 'io.rest-assured:rest-assured'

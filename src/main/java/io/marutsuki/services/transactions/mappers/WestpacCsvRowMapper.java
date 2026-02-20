@@ -7,7 +7,7 @@ public final class WestpacCsvRowMapper implements TransactionMapper<CsvSchemaCon
     public Transaction map(CsvSchemaConfigProducer.WestpacCsvRow row) {
         // This looks like JS hahaha
         var t = new Transaction();
-        t.id = String.valueOf(row.backAccount());
+        t.account = String.valueOf(row.backAccount());
         t.date = row.date();
         t.narrative = row.narrative();
         t.debitAmount = row.debitAmount();

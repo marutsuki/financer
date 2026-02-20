@@ -8,7 +8,7 @@ import java.util.Date;
 @Entity
 public class Transaction extends PanacheEntity {
     public Transaction() { }
-    public String id;
+    public String account;
     public Date date;
     public String narrative;
     public double debitAmount;
