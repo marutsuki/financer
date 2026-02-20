@@ -1,3 +1,6 @@
+# Postgres Data
+postgres-data/
+
 # Gradle
 .gradle/
 build/
