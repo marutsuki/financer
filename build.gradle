@@ -19,6 +19,9 @@ dependencies {
     implementation 'io.quarkus:quarkus-arc'
     implementation 'io.quarkus:quarkus-hibernate-orm'
 
+    // GenAI integration
+    implementation 'com.google.genai:google-genai:1.0.0'
+
     // Utility libraries
 
     // Honestly I don't like lombok but the @Slf4j annotation is too good to pass over
