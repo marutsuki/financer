@@ -2,6 +2,7 @@ package io.marutsuki.api.middleware.constraints;
 
 import io.marutsuki.api.middleware.validators.FileExtensionValidator;
 import jakarta.validation.Constraint;
+import jakarta.validation.Payload;
 
 import java.lang.annotation.*;
 
@@ -11,5 +12,7 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface FileExtensionConstraint {
     String message() default "Invalid file extension";
+    Class<?>[] groups() default {};
+    Class<? extends Payload>[] payload() default {};
     String value();
 }
