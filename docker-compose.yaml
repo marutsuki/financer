@@ -2,7 +2,7 @@ services:
   db:
     image: docker.io/library/postgres:17
     healthcheck:
-      test: pg_isready -U marutsuki -d marutsuki
+      test: pg_isready -U marutsuki -d marutsuki_financer
       interval: 5s
       timeout: 3s
       retries: 3
