@@ -6,7 +6,7 @@ import jakarta.enterprise.util.AnnotationLiteral;
 import java.lang.annotation.Annotation;
 
 public enum Schema {
-    WESTPAC(Westpac.class);
+    WESTPAC(Westpac.class, new AnnotationLiteral<Westpac>() {});
 
     private final Class<? extends Annotation> qualifier;
     private final AnnotationLiteral<?> literal;
@@ -19,13 +19,8 @@ public enum Schema {
         return literal;
     }
 
-    Schema(Class<? extends Annotation> qualifier) {
+    Schema(Class<? extends Annotation> qualifier, AnnotationLiteral<?> literal) {
         this.qualifier = qualifier;
-        this.literal = new AnnotationLiteral<>() {
-            @Override
-            public Class<? extends Annotation> annotationType() {
-                return qualifier;
-            }
-        };
+        this.literal = literal;
     }
 }

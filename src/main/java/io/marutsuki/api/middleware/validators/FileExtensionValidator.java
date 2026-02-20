@@ -1,9 +1,9 @@
 package io.marutsuki.api.middleware.validators;
 
 import io.marutsuki.api.middleware.constraints.FileExtensionConstraint;
-import io.vertx.ext.web.FileUpload;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
+import org.jboss.resteasy.reactive.multipart.FileUpload;
 
 public final class FileExtensionValidator implements ConstraintValidator<FileExtensionConstraint, FileUpload> {
     private String extension;

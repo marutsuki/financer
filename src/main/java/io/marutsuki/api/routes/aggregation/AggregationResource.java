@@ -7,6 +7,7 @@ import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import org.jboss.resteasy.reactive.RestForm;
 import org.jboss.resteasy.reactive.multipart.FileUpload;
 
 import java.io.FileNotFoundException;
@@ -20,7 +21,7 @@ public class AggregationResource {
     @Path("/{schema}")
     @Consumes(MediaType.MULTIPART_FORM_DATA)
     @Produces(MediaType.APPLICATION_JSON)
-    public Response processCsv(@PathParam("schema") Schema schema, @FileExtensionConstraint("csv") FileUpload file) throws FileNotFoundException {
+    public Response processCsv(@PathParam("schema") Schema schema, @FileExtensionConstraint("csv") @RestForm("fileName") FileUpload file) throws FileNotFoundException {
         processor.process(schema, file.filePath());
         return null;
     }

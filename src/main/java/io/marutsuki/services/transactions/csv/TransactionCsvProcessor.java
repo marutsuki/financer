@@ -5,9 +5,10 @@ import io.marutsuki.config.CsvSchemaConfigProducer;
 import io.marutsuki.config.Schema;
 import io.marutsuki.repositories.model.Transaction;
 import jakarta.inject.Singleton;
+import tools.jackson.dataformat.csv.CsvMapper;
+import tools.jackson.dataformat.csv.CsvSchema;
 
 import java.io.*;
-import java.nio.file.Files;
 import java.nio.file.Path;
 
 @Singleton
@@ -15,17 +16,20 @@ public final class TransactionCsvProcessor {
 
     private final CsvSchemaConfigProducer schemaProducer;
 
-    public TransactionCsvProcessor(CsvSchemaConfigProducer schemaProducer) {
+    private final CsvMapper csvMapper;
+
+    public TransactionCsvProcessor(CsvSchemaConfigProducer schemaProducer, CsvMapper csvMapper) {
         this.schemaProducer = schemaProducer;
+        this.csvMapper = csvMapper;
     }
 
-    public void process(Schema schema, Path filePath) {
-        var schemaConfig = schemaProducer.forSchema(schema);
+    public void process(Schema schemaIdentifier, Path filePath) {
+        var schemaConfig = schemaProducer.forSchema(schemaIdentifier);
+        var schemaClass = schemaConfig.csvSchema();
+        var schema = CsvSchema.emptySchema().withHeader();
 
-        try (var reader = Files.newBufferedReader(filePath)) {
-            Transaction.persist(schemaConfig.parse(reader));
-        } catch (IOException e) {
-            throw new MarutsukiException("CSV File could not be found", e);
+        try (var it = csvMapper.readerFor(schemaClass).with(schema).readValues(filePath)) {
+            Transaction.persist(it.readAll());
         } catch (Throwable e) {
             throw new MarutsukiException("Could not persist file contents to disk", e);
         }
